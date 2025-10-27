@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ proveedor.nombre }} | Detalle{% endblock %}
+
+{% block contenido %}
+<article class="artist-detail">
+    <div class="artist-banner">
+        <div class="detail-placeholder">🏢</div>
+        <div class="artist-info">
+            <h1>{{ proveedor.nombre }}</h1>
+            <h3>{{ proveedor.direccion }} | Teléfono: {{ proveedor.telefono }}</h3>
+            <p>Correo: {{ proveedor.correo }}</p>
+            <p>Tipo de Producto Principal: <strong>{{ proveedor.tipoProducto }}</strong></p>
+        </div>
+    </div>
+
+    <div class="detail-actions">
+        <a href="{% url 'app_farmacia:crear_producto' %}" class="btn btn-primary">➕ Añadir Producto</a>
+        
+        <a href="{% url 'app_farmacia:confirmar_borrado_proveedor' provedor_id=proveedor.id_provedor %}" class="btn btn-danger">🗑️ Borrar Proveedor</a>
+    </div>
+
+    <section class="songs-section">
+        <h2>Productos Suministrados ({{ productos|length }} productos)</h2>
+        
+        {% if productos %}
+        <ul class="song-list product-list"> {% for producto in productos %}
+            <li>
+                <div class="product-info-grid">
+                    {% if producto.imagen_producto %}
+                        <img src="{{ producto.imagen_producto.url }}" alt="{{ producto.nombre }}" class="product-thumb">
+                    {% else %}
+                        <div class="product-thumb-placeholder">💊</div>
+                    {% endif %}
+                    
+                    <div class="product-text-details">
+                        <p class="product-title">{{ producto.nombre }}</p>
+                        <p class="product-meta">Precio: ${{ producto.precio }} | Tipo: {{ producto.tipoProducto }}</p>
+                    </div>
+                    <div class="product-dates">
+                        <small>Caducidad: {{ producto.fechaCad }}</small>
+                    </div>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-message">Este proveedor no tiene productos registrados.</p>
+        {% endif %}
+    </section>
+</article>
+
+<div class="detail-actions" style="margin-top: 20px; justify-content: flex-start;">
+    <a href="{% url 'app_farmacia:listar_proveedores' %}" class="btn btn-secondary">← Volver al Listado</a>
+</div>
+{% endblock %}

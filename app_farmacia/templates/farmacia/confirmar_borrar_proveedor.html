@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block titulo %}Eliminar Proveedor | Farmacia App{% endblock %}
+
+{% block contenido %}
+<h2>¿Estás seguro de que quieres borrar al proveedor "{{ proveedor.nombre }}"?</h2>
+<p>Esta acción es irreversible y eliminará todos los productos asociados.</p>
+
+<form method="post" action="{% url 'app_farmacia:borrar_proveedor' provedor_id=proveedor.id_provedor %}">
+    {% csrf_token %}
+    <div class="actions">
+        <button type="submit" class="btn btn-danger">Sí, BORRAR</button>
+        
+        <a href="{% url 'app_farmacia:detalle_proveedor' provedor_id=proveedor.id_provedor %}" class="btn">Cancelar</a>
+    </div>
+</form>
+{% endblock %}
